@@ -21,24 +21,62 @@
       z-index: 2;
     }
     .payload-button {
+      position: relative;
       display: inline-block;
-      padding: 14px 22px;
-      color: #fff;
+      padding: 15px 24px;
+      color: #fff7a8;
       text-decoration: none;
       text-transform: uppercase;
-      font-weight: 800;
-      letter-spacing: 1px;
-      border: 2px solid #ff35e8;
-      border-radius: 9px;
-      background: rgba(10, 4, 43, .78);
-      box-shadow: 0 0 10px #ff35e8, 0 0 24px #a000ff;
-      transition: .2s ease;
+      font-family: "Courier New", monospace;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      border: 3px solid #ffe95c;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #442080 0%, #190c45 100%);
+      box-shadow:
+        0 0 0 3px #ff39df,
+        0 0 12px #ff39df,
+        0 0 26px rgba(0, 217, 255, .8),
+        inset 0 0 12px rgba(255, 57, 223, .35);
+      text-shadow: 2px 2px 0 #b000ff, 0 0 9px #fff;
+      transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+      overflow: hidden;
+    }
+    .payload-button::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px dashed rgba(255, 255, 255, .55);
+      pointer-events: none;
+    }
+    .payload-button::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -70%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+      transform: skewX(-20deg);
+      transition: left .35s ease;
+      pointer-events: none;
     }
     .payload-button:hover {
-      color: #08001e;
-      background: #ff45eb;
-      box-shadow: 0 0 16px #ff35e8, 0 0 34px #a000ff;
-      transform: translateY(-2px);
+      color: #fff;
+      filter: brightness(1.25);
+      transform: translateY(-2px) scale(1.03);
+      box-shadow:
+        0 0 0 3px #00eaff,
+        0 0 16px #00eaff,
+        0 0 34px #ff39df,
+        inset 0 0 15px rgba(0, 234, 255, .35);
+    }
+    .payload-button:hover::after { left: 130%; }
+    .payload-button:active { transform: translateY(1px) scale(.99); }
+    .payload-button:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 7px;
     }
     #payloads {
       min-height: 55vh;
@@ -57,7 +95,7 @@
     #payloads p { color: #b9f6ff; }
     @media (max-width: 600px) {
       .topbar { top: 14px; right: 14px; }
-      .payload-button { padding: 11px 14px; font-size: 12px; }
+      .payload-button { padding: 12px 16px; font-size: 12px; letter-spacing: 1px; }
       body { background-position: 55% center; }
     }
   </style>
