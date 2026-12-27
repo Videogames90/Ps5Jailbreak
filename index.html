@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PS5 Hacking Arcade</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #07001d url("fondo-ps5.png") center center / cover fixed no-repeat;
+    }
+    .topbar {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      z-index: 2;
+    }
+    .payload-button {
+      display: inline-block;
+      padding: 14px 22px;
+      color: #fff;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 1px;
+      border: 2px solid #ff35e8;
+      border-radius: 9px;
+      background: rgba(10, 4, 43, .78);
+      box-shadow: 0 0 10px #ff35e8, 0 0 24px #a000ff;
+      transition: .2s ease;
+    }
+    .payload-button:hover {
+      color: #08001e;
+      background: #ff45eb;
+      box-shadow: 0 0 16px #ff35e8, 0 0 34px #a000ff;
+      transform: translateY(-2px);
+    }
+    #payloads {
+      min-height: 55vh;
+      margin-top: 100vh;
+      padding: 70px 20px;
+      text-align: center;
+      background: rgba(4, 0, 25, .94);
+      border-top: 2px solid #12dfff;
+      box-shadow: 0 -8px 30px rgba(0, 195, 255, .25);
+    }
+    #payloads h1 {
+      margin: 0 0 16px;
+      color: #ff4be9;
+      text-shadow: 0 0 12px #ff20df;
+    }
+    #payloads p { color: #b9f6ff; }
+    @media (max-width: 600px) {
+      .topbar { top: 14px; right: 14px; }
+      .payload-button { padding: 11px 14px; font-size: 12px; }
+      body { background-position: 55% center; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a class="payload-button" href="#payloads">Payloads PS5</a>
+  </nav>
+
+  <main>
+    <section id="payloads">
+      <h1>PAYLOADS PS5</h1>
+      <p>Aquí podrás añadir los enlaces y la información de tus payloads.</p>
+    </section>
+  </main>
+</body>
+</html>
