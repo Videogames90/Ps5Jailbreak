@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PS5 Hacking Arcade</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #07001d url("fondo-ps5.png") center center / cover fixed no-repeat;
+    }
+    .topbar {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      z-index: 2;
+    }
+    .payload-button {
+      position: relative;
+      display: inline-block;
+      padding: 15px 24px;
+      color: #fff7a8;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-family: "Courier New", monospace;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      border: 3px solid #ffe95c;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #442080 0%, #190c45 100%);
+      box-shadow: 0 0 0 3px #ff39df, 0 0 12px #ff39df,
+                  0 0 26px rgba(0,217,255,.8), inset 0 0 12px rgba(255,57,223,.35);
+      text-shadow: 2px 2px 0 #b000ff, 0 0 9px #fff;
+      transition: .18s ease;
+    }
+    .payload-button:hover {
+      color: white;
+      filter: brightness(1.25);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 3px #00eaff, 0 0 16px #00eaff, 0 0 34px #ff39df;
+    }
+    #savedata {
+      min-height: 100vh;
+      margin-top: 100vh;
+      padding: 70px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      text-align: center;
+      background: rgba(4, 0, 25, .94);
+      border-top: 2px solid #12dfff;
+      box-shadow: 0 -8px 30px rgba(0,195,255,.25);
+    }
+    #savedata h1 {
+      margin: 0;
+      color: #ff4be9;
+      font-family: "Courier New", monospace;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px #ff20df, 0 0 25px #8c26ff;
+    }
+    .artwork {
+      display: block;
+      width: min(100%, 1050px);
+      height: auto;
+      border: 2px solid #16dcff;
+      border-radius: 10px;
+      box-shadow: 0 0 18px #00d9ff, 0 0 38px rgba(255,40,220,.55);
+    }
+    .download-link {
+      display: inline-block;
+      padding: 15px 25px;
+      color: #fff;
+      background: linear-gradient(90deg, #174caa, #a71970);
+      border: 2px solid #ff48df;
+      border-radius: 7px;
+      font-weight: 800;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 0 14px #ff35df;
+    }
+    .download-link:hover { filter: brightness(1.2); }
+    @media (max-width: 600px) {
+      .topbar { top: 14px; right: 14px; left: 14px; text-align: right; }
+      .payload-button { padding: 12px 14px; font-size: 12px; }
+      body { background-position: 55% center; }
+      #savedata { padding: 45px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <a class="payload-button" href="#savedata">Organiza tus savedata</a>
+  </nav>
+
+  <main>
+    <section id="savedata">
+      <h1>Organiza tus savedata</h1>
+      <img class="artwork" src="fonsy-save-manager.webp" alt="FonSy Save Manager para PS5">
+      <a class="download-link"
+         href="https://www.mediafire.com/file/kodfvzvagsef3hk/FonSy+Save+Manager.elf/file"
+         target="_blank" rel="noopener noreferrer">Descargar FonSy Save Manager</a>
+    </section>
+  </main>
+</body>
+</html>
