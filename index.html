@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PS5 Hacking Arcade</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #07001d url("fondo-ps5.png") center center / cover fixed no-repeat;
+    }
+    .topbar { position: absolute; top: 24px; right: 28px; z-index: 5; }
+    .arcade-button {
+      display: inline-block; padding: 14px 22px; cursor: pointer;
+      color: #fff7a8; text-decoration: none; text-transform: uppercase;
+      font: 900 14px "Courier New", monospace; letter-spacing: 1.5px;
+      border: 3px solid #ffe95c; border-radius: 2px;
+      background: linear-gradient(180deg, #442080, #190c45);
+      box-shadow: 0 0 0 3px #ff39df, 0 0 13px #ff39df,
+                  0 0 25px rgba(0,217,255,.7), inset 0 0 12px rgba(255,57,223,.3);
+      text-shadow: 2px 2px 0 #b000ff, 0 0 9px #fff;
+      transition: .18s ease;
+    }
+    .arcade-button:hover {
+      transform: translateY(-2px); filter: brightness(1.2);
+      box-shadow: 0 0 0 3px #00eaff, 0 0 17px #00eaff, 0 0 32px #ff39df;
+    }
+    .content {
+      min-height: 100vh; padding: 110px 18px 60px;
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 28px; text-align: center;
+      background: rgba(4,0,25,.92);
+    }
+    .content[hidden], .subsection[hidden] { display: none; }
+    .subsection { width: min(100%, 1100px); display: flex; flex-direction: column; align-items: center; gap: 22px; }
+    h1 {
+      margin: 0; color: #ff55e9; font: 900 clamp(24px, 4vw, 42px) "Courier New", monospace;
+      text-shadow: 0 0 12px #ff20df, 0 0 25px #8c26ff;
+    }
+    .artwork {
+      display: block; width: 100%; height: auto;
+      border: 2px solid #16dcff; border-radius: 9px;
+      box-shadow: 0 0 18px #00d9ff, 0 0 38px rgba(255,40,220,.5);
+    }
+    .description {
+      max-width: 900px; margin: 0; color: #f4edff;
+      font: 700 clamp(16px, 2.2vw, 22px)/1.55 Arial, Helvetica, sans-serif;
+      text-shadow: 0 0 10px rgba(0,217,255,.55);
+    }
+    .tagline {
+      color: #ff65e9; font-weight: 900; letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    .download-link {
+      display: inline-block; padding: 15px 25px; color: #fff;
+      background: linear-gradient(90deg, #174caa, #a71970);
+      border: 2px solid #ff48df; border-radius: 7px;
+      font-weight: 800; text-decoration: none; text-transform: uppercase;
+      letter-spacing: 1px; box-shadow: 0 0 14px #ff35df;
+    }
+    .download-link:hover { filter: brightness(1.2); }
+    @media (max-width: 600px) {
+      .topbar { top: 14px; right: 14px; }
+      .arcade-button { padding: 12px 14px; font-size: 12px; }
+      body { background-position: 55% center; }
+      .content { padding-top: 90px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <button class="arcade-button" id="payloadsButton" type="button">Payloads PS5</button>
+  </header>
+
+  <main>
+    <section class="content" id="payloadsSection" hidden>
+      <button class="arcade-button" id="savedataButton" type="button">Organiza tus savedatas</button>
+      <button class="arcade-button" id="cheatsButton" type="button">Cheats sin HEN</button>
+      <button class="arcade-button" id="recordButton" type="button">Grabar pantalla</button>
+      <button class="arcade-button" id="batteryButton" type="button">Porcentaje batería DualSense</button>
+
+      <div class="subsection" id="savedataSection" hidden>
+        <h1>Organiza tus savedatas</h1>
+        <p class="description">Copia tus partidas de la consola al USB, del USB a la consola y reasígnalas para usarlas en otra PS5 liberada con un usuario diferente. <span class="tagline">¡EL JUGAR YA NO TIENE EXCUSA!</span></p>
+        <img class="artwork" src="fonsy-save-manager.webp" alt="FonSy Save Manager">
+        <a class="download-link"
+           href="https://www.mediafire.com/file/kodfvzvagsef3hk/FonSy+Save+Manager.elf/file"
+           target="_blank" rel="noopener noreferrer">Descargar FonSy Save Manager</a>
+      </div>
+
+      <div class="subsection" id="cheatsSection" hidden>
+        <h1>Cheats sin HEN</h1>
+        <p class="description">Busca, descarga, guarda y lanza tus cheats sin ningún tipo de HEN. <span class="tagline">¡EL JUGAR YA NO TIENE EXCUSA!</span></p>
+        <img class="artwork" src="cheats-fonsy.webp" alt="FonSy Cheats">
+        <a class="download-link"
+           href="https://www.mediafire.com/file/ixtru6cvt5fkryt/FonSy+Cheats.elf/file"
+           target="_blank" rel="noopener noreferrer">Descargar FonSy Cheats</a>
+      </div>
+
+      <div class="subsection" id="batterySection" hidden>
+        <h1>Porcentaje batería DualSense</h1>
+        <p class="description">Conoce siempre el porcentaje de batería de tu mando mientras juegas, ves películas... <span class="tagline">¡EL JUGAR YA NO TIENE EXCUSA!</span></p>
+        <img class="artwork" src="porcentaje-bateria-dualsense.webp" alt="Porcentaje de batería del mando DualSense">
+      </div>
+
+      <div class="subsection" id="recordSection" hidden>
+        <h1>Grabar pantalla</h1>
+        <p class="description">Graba la pantalla con sonido de la consola y copia tus vídeos a USB. Hazlo de forma remota desde el móvil o PC entrando en <strong>http://IP-DE-TU-CONSOLA:8095</strong> y pasa tus vídeos de tus partidas. <span class="tagline">¡EL JUGAR YA NO TIENE EXCUSA!</span></p>
+        <img class="artwork" src="fonsy-rec-screen.webp" alt="FonSy Rec Screen">
+        <a class="download-link"
+           href="https://www.mediafire.com/file/ky2psm8a6dvofx0/FonSyRecScreen.elf/file"
+           target="_blank" rel="noopener noreferrer">Descargar FonSy Rec Screen</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const payloadsButton = document.getElementById("payloadsButton");
+    const payloadsSection = document.getElementById("payloadsSection");
+    const savedataButton = document.getElementById("savedataButton");
+    const savedataSection = document.getElementById("savedataSection");
+    const cheatsButton = document.getElementById("cheatsButton");
+    const cheatsSection = document.getElementById("cheatsSection");
+    const recordButton = document.getElementById("recordButton");
+    const recordSection = document.getElementById("recordSection");
+    const batteryButton = document.getElementById("batteryButton");
+    const batterySection = document.getElementById("batterySection");
+    const subsections = [savedataSection, cheatsSection, recordSection, batterySection];
+
+    payloadsButton.addEventListener("click", () => {
+      payloadsSection.hidden = !payloadsSection.hidden;
+      if (payloadsSection.hidden) {
+        subsections.forEach(section => section.hidden = true);
+      }
+    });
+
+    savedataButton.addEventListener("click", () => {
+      savedataSection.hidden = !savedataSection.hidden;
+      if (!savedataSection.hidden) subsections.filter(section => section !== savedataSection).forEach(section => section.hidden = true);
+    });
+
+    cheatsButton.addEventListener("click", () => {
+      cheatsSection.hidden = !cheatsSection.hidden;
+      if (!cheatsSection.hidden) subsections.filter(section => section !== cheatsSection).forEach(section => section.hidden = true);
+    });
+
+    recordButton.addEventListener("click", () => {
+      recordSection.hidden = !recordSection.hidden;
+      if (!recordSection.hidden) subsections.filter(section => section !== recordSection).forEach(section => section.hidden = true);
+    });
+
+    batteryButton.addEventListener("click", () => {
+      batterySection.hidden = !batterySection.hidden;
+      if (!batterySection.hidden) subsections.filter(section => section !== batterySection).forEach(section => section.hidden = true);
+    });
+  </script>
+</body>
+</html>
