@@ -54,7 +54,9 @@
     #consoleLedButton:hover { transform: translate(-50%, calc(-50% - 2px)); }
     #organizeGamesButton { top: 75%; left: 50%; transform: translate(-50%, -50%); }
     #organizeGamesButton:hover { transform: translate(-50%, calc(-50% - 2px)); }
-    #weatherButton { top: 91%; left: 50%; transform: translate(-50%, -50%); }
+    #cleanStorageButton { top: 84%; left: 50%; transform: translate(-50%, -50%); }
+    #cleanStorageButton:hover { transform: translate(-50%, calc(-50% - 2px)); }
+    #weatherButton { top: 93%; left: 50%; transform: translate(-50%, -50%); }
     #weatherButton:hover { transform: translate(-50%, calc(-50% - 2px)); }
     .subsection { position: relative; z-index: 4; width: min(100%, 1100px); padding: 58px 26px 26px; display: flex; flex-direction: column; align-items: center; gap: 22px; background: rgba(4,0,25,.94); border: 2px solid #16dcff; border-radius: 12px; box-shadow: 0 0 24px rgba(0,217,255,.55); }
     .close-section {
@@ -111,7 +113,8 @@
       #ledColorButton { top: 42%; }
       #consoleLedButton { top: 58%; }
       #organizeGamesButton { top: 72%; }
-      #weatherButton { top: 87%; }
+      #cleanStorageButton { top: 82%; }
+      #weatherButton { top: 92%; }
       .content.home-open .home-menu { top: 44%; left: 1%; padding: 9px 10px; font-size: 11px; max-width: 25vw; }
       .subsection { padding: 58px 16px 16px; }
       .close-section { top: 10px; right: 10px; width: 38px; height: 38px; font-size: 27px; }
@@ -130,6 +133,7 @@
         <button class="arcade-button" id="ledColorButton" type="button">Cambiar color led Dualsense</button>
         <button class="arcade-button" id="consoleLedButton" type="button">FonSy Led Console</button>
         <button class="arcade-button" id="organizeGamesButton" type="button">Organiza tus juegos</button>
+        <button class="arcade-button" id="cleanStorageButton" type="button">Limpia los restos de tu consola</button>
         <button class="arcade-button" id="weatherButton" type="button">Consultar tiempo 😂</button>
       </nav>
 
@@ -156,7 +160,7 @@
         <p class="description">Conoce siempre el porcentaje de batería de tu mando mientras juegas, ves películas... <span class="tagline">¡EL JUGAR YA NO TIENE EXCUSA!</span></p>
         <img class="artwork" src="porcentaje-bateria-dualsense.webp" alt="Porcentaje de batería del mando DualSense">
         <a class="download-link"
-           href="https://www.mediafire.com/file/28ysaqupkw47xga/FonSy+Battery+Percent.elf/file"
+           href="https://www.mediafire.com/file/c4bmzgk2rh54hbw/FonSy_Battery_Percent.elf/file"
            target="_blank" rel="noopener noreferrer">Descargar FonSy Battery Percent</a>
       </div>
 
@@ -192,6 +196,16 @@
         <a class="download-link"
            href="https://www.mediafire.com/file/p41q59lwqi886tb/FonSy_Organiced_Games.elf/file"
            target="_blank" rel="noopener noreferrer">Descargar FonSy Organiced Games</a>
+      </div>
+
+      <div class="subsection" id="cleanStorageSection" hidden>
+        <h1>Limpia los restos de tu consola</h1>
+        <p class="description">LIMPIA LOS RESTOS DE TU CONSOLA SIN MIEDO A DEJARLA INSERVIBLE Y ACTUALIZARLA, INCLUYE BUSCADOR</p>
+        <p class="description"><span class="tagline">¡EL JUGAR YA NO TIENE EXCUSA!</span></p>
+        <img class="artwork" src="fonsy-clean-storage.webp" alt="FonSy Clean Storage: limpia los restos de tu consola PS5">
+        <a class="download-link"
+           href="https://www.mediafire.com/file/gv0ybpbqj9nm9w2/FonSy+Clean+Storage.elf/file"
+           target="_blank" rel="noopener noreferrer">Descargar FonSy Clean Storage</a>
       </div>
 
       <div class="subsection" id="weatherSection" hidden>
@@ -241,9 +255,11 @@
     const consoleLedSection = document.getElementById("consoleLedSection");
     const organizeGamesButton = document.getElementById("organizeGamesButton");
     const organizeGamesSection = document.getElementById("organizeGamesSection");
+    const cleanStorageButton = document.getElementById("cleanStorageButton");
+    const cleanStorageSection = document.getElementById("cleanStorageSection");
     const weatherButton = document.getElementById("weatherButton");
     const weatherSection = document.getElementById("weatherSection");
-    const subsections = [savedataSection, cheatsSection, recordSection, batterySection, ledColorSection, consoleLedSection, organizeGamesSection, weatherSection];
+    const subsections = [savedataSection, cheatsSection, recordSection, batterySection, ledColorSection, consoleLedSection, organizeGamesSection, cleanStorageSection, weatherSection];
     // Cada apartado incorpora su propia X para cerrarlo sin usar "Volver".
     subsections.forEach(section => {
       const closeButton = document.createElement("button");
@@ -290,6 +306,11 @@
     organizeGamesButton.addEventListener("click", () => {
       organizeGamesSection.hidden = !organizeGamesSection.hidden;
       if (!organizeGamesSection.hidden) subsections.filter(section => section !== organizeGamesSection).forEach(section => section.hidden = true);
+    });
+
+    cleanStorageButton.addEventListener("click", () => {
+      cleanStorageSection.hidden = !cleanStorageSection.hidden;
+      if (!cleanStorageSection.hidden) subsections.filter(section => section !== cleanStorageSection).forEach(section => section.hidden = true);
     });
 
     weatherButton.addEventListener("click", () => {
